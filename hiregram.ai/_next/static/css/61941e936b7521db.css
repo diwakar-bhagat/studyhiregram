@@ -1,0 +1,52 @@
+.rs-as-card {
+    --rs-as-ease: var(--rs-move-ease);
+    --rs-as-dur: 0.26s;
+    --rs-as-in-dur: 0.34s;
+    --rs-as-rail-dur: 0.28s;
+    --rs-as-rail-ease: cubic-bezier(0.65, 0, 0.35, 1);
+    --rs-as-pop-dur: 0.32s;
+    --rs-as-pop-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-geist-sans), system-ui, sans-serif
+}
+
+@layer components {
+    .rs-as-icon {
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        color: rgb(var(--hg-fg-ch, 255 255 255)/calc(.45 * var(--hg-text-k, 1)));
+        transition: background .12s ease, color .12s ease
+    }
+}
+
+.rs-as-icon:hover {
+    background: rgb(var(--hg-fg-ch, 255 255 255)/.1);
+    color: rgb(var(--hg-fg-ch, 255 255 255))
+}
+
+[data-lens-root]>.rs-as-icon:hover,
+[data-lens-root]>.rs-as-link:hover {
+    background: none
+}
+
+.rs-as-icon[aria-pressed=true] {
+    color: rgb(var(--hg-fg-ch, 255 255 255))
+}
+
+.rs-as-icon[aria-pressed=true]>svg {
+    fill: currentColor
+}
+
+.rs-as-icon:disabled {
+    opacity: .3;
+    pointer-events: none
+}
+
+.rs-as-icon[aria-busy] {
+    opacity: 1;
+    color: rgb(var(--hg-fg-ch, 255 255 255)/calc(.85 * var(--hg-text-k, 1)))
+}
