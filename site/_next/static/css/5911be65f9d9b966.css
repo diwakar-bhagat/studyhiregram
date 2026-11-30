@@ -1,0 +1,409 @@
+.rh-root {
+    --rh-ground: rgb(var(--hg-surface-ch, 8 8 10));
+    --rh-ground-foot: rgb(var(--hg-surface-ch, 23 23 23));
+    --rh-ink: var(--hg-ink);
+    --rh-dim: var(--hg-dim);
+    --rh-faint: var(--hg-faint);
+    --rh-ghost: var(--hg-ghost);
+    --rh-line: var(--hg-line);
+    --rh-line-strong: var(--hg-line-strong);
+    --rh-paper: var(--hg-paper);
+    --rh-paper-ink: var(--hg-paper-ink);
+    --rh-paper-dim: rgb(23 22 26/0.55);
+    --rh-paper-line: rgb(23 22 26/0.14);
+    --rh-paper-ghost: rgb(23 22 26/0.06);
+    --rh-signal: var(--hg-signal);
+    --rh-danger: var(--hg-danger);
+    --rh-ease: var(--hg-ease);
+    --rh-sheet-radius: 4px
+}
+
+.rh-surface {
+    color: var(--rh-ink)
+}
+
+.rh-serif {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased
+}
+
+.rh-fact {
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: .08em
+}
+
+.rh-stage {
+    background: radial-gradient(120% 80% at 18% -10%, rgb(var(--hg-fg-ch, 255 250 240)/.055), transparent 60%), radial-gradient(90% 70% at 100% 100%, rgb(var(--hg-fg-ch, 255 250 240)/.03), transparent 70%), linear-gradient(180deg, rgb(var(--hg-surface-ch, 0 0 0)) 0, var(--rh-ground) 38%, var(--rh-ground-foot) 100%)
+}
+
+.rh-field {
+    animation: rh-drift 34s ease-in-out infinite alternate;
+    mask-image: radial-gradient(75% 65% at 50% 40%, #000 20%, transparent 100%)
+}
+
+.rh-reading-light {
+    background: linear-gradient(180deg, transparent, rgb(var(--hg-fg-ch, 255 252 245)/.07) 45%, rgb(var(--hg-fg-ch, 255 252 245)/.02) 70%, transparent);
+    animation: rh-pass 9s cubic-bezier(.45, 0, .55, 1) infinite
+}
+
+.rh-scan {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: rgb(14 18 30/.07);
+    animation: rh-fade-in .6s ease both;
+    transition: opacity .5s ease
+}
+
+.rh-scan[data-done] {
+    opacity: 0
+}
+
+.rh-scan:before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 36%;
+    background: linear-gradient(180deg, transparent, rgb(255 248 234/.07) 30%, rgb(255 248 234/.13) 50%, rgb(255 248 234/.07) 70%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    animation: rh-read 6.4s cubic-bezier(.45, 0, .55, 1) infinite
+}
+
+.rh-paper .rh-scan:before,
+.rh-scan[data-paper]:before {
+    background: linear-gradient(180deg, transparent, rgb(var(--hg-fg-ch, 255 250 240)/.3) 30%, rgb(var(--hg-fg-ch, 255 250 240)/.6) 50%, rgb(var(--hg-fg-ch, 255 250 240)/.3) 70%, transparent)
+}
+
+@keyframes rh-read {
+    0% {
+        transform: translate3d(0, -100%, 0);
+        opacity: 0
+    }
+    15%,
+    80% {
+        opacity: 1
+    }
+    to {
+        transform: translate3d(0, 280%, 0);
+        opacity: 0
+    }
+}
+
+@keyframes rh-fade-in {
+    0% {
+        opacity: 0
+    }
+}
+
+.rh-pulse {
+    animation: hg-breathe 2.4s ease-in-out infinite
+}
+
+.rh-write {
+    animation: rh-write 11s var(--hg-ease-cross) infinite both
+}
+
+@keyframes rh-write {
+    0% {
+        transform: scaleX(0);
+        opacity: 0
+    }
+    9% {
+        transform: scaleX(1);
+        opacity: 1
+    }
+    78% {
+        transform: scaleX(1);
+        opacity: 1
+    }
+    90%,
+    to {
+        transform: scaleX(1);
+        opacity: 0
+    }
+}
+
+.rh-dots {
+    display: inline-flex;
+    gap: clamp(3px, .24em, 6px);
+    margin-left: clamp(4px, .32em, 8px)
+}
+
+.rh-dots>i {
+    width: clamp(2.5px, .2em, 4.5px);
+    height: clamp(2.5px, .2em, 4.5px);
+    border-radius: 9999px;
+    background: currentColor;
+    animation: rh-dot 1.4s ease-in-out infinite
+}
+
+.rh-dots>i:nth-child(2) {
+    animation-delay: .2s
+}
+
+.rh-dots>i:nth-child(3) {
+    animation-delay: .4s
+}
+
+.rh-blink {
+    animation: rh-blink 1.4s ease-in-out infinite
+}
+
+@keyframes rh-blink {
+    0%,
+    to {
+        opacity: .5
+    }
+    40% {
+        opacity: 1
+    }
+}
+
+@keyframes rh-dot {
+    0%,
+    to {
+        opacity: .22
+    }
+    40% {
+        opacity: 1
+    }
+}
+
+@keyframes rh-drift {
+    0% {
+        transform: translate3d(0, -10px, 0)
+    }
+    to {
+        transform: translate3d(0, 10px, 0)
+    }
+}
+
+@keyframes rh-pass {
+    0% {
+        transform: translate3d(0, -80%, 0)
+    }
+    to {
+        transform: translate3d(0, 180%, 0)
+    }
+}
+
+.rh-print-sweep {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--rh-sheet-radius);
+    overflow: hidden;
+    pointer-events: none
+}
+
+.rh-print-sweep:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgb(var(--hg-surface-ch, 8 8 10)/.42);
+    border-top: 2px solid var(--rh-signal);
+    box-shadow: 0 -6px 16px -4px var(--rh-signal);
+    animation: rh-print var(--rh-sweep-ms, 1.6s) cubic-bezier(.45, 0, .3, 1) infinite
+}
+
+@keyframes rh-print {
+    0% {
+        transform: translateZ(0);
+        opacity: 0
+    }
+    14% {
+        opacity: 1
+    }
+    to {
+        transform: translate3d(0, 100%, 0);
+        opacity: 1
+    }
+}
+
+.rh-tick path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: rh-tick .5s var(--rh-ease) .08s forwards
+}
+
+@keyframes rh-tick {
+    to {
+        stroke-dashoffset: 0
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .rh-print-sweep {
+        display: none
+    }
+    .rh-tick path {
+        animation: none;
+        stroke-dashoffset: 0
+    }
+}
+
+.rh-paper {
+    background: linear-gradient(180deg, #f7f4ed, #eeebe1);
+    color: var(--rh-paper-ink);
+    box-shadow: inset 0 1px 0 rgb(255 255 255/.6), 0 30px 70px -30px rgb(var(--hg-shade-ch, 0 0 0)/calc(.9 * var(--hg-shade-k, 1))), 0 2px 10px -4px rgb(var(--hg-shade-ch, 0 0 0)/calc(.6 * var(--hg-shade-k, 1)))
+}
+
+.rh-sheet-lift {
+    transition: transform .24s var(--rh-ease), scale .24s var(--rh-ease), border-color .24s var(--rh-ease), background-color .24s var(--rh-ease)
+}
+
+.rh-focus:focus-visible {
+    outline: 2px solid var(--hg-ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--hg-ground)
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .rh-blink,
+    .rh-dots>i,
+    .rh-field,
+    .rh-pulse,
+    .rh-reading-light,
+    .rh-scan:before,
+    .rh-write {
+        animation: none
+    }
+    .rh-dots>i {
+        opacity: .7
+    }
+    .rh-reading-light {
+        transform: translate3d(0, 40%, 0);
+        opacity: .6
+    }
+    .rh-scan:before {
+        transform: translate3d(0, 60%, 0)
+    }
+}
+
+.rh-paper-blank {
+    background: linear-gradient(180deg, #f9f7f2, #f1eee6)
+}
+
+.rh-develop {
+    animation: rh-develop .62s var(--rh-ease) both
+}
+
+@keyframes rh-develop {
+    0% {
+        opacity: 0
+    }
+    to {
+        opacity: 1
+    }
+}
+
+[data-handoff] {
+    view-transition-name: rh-sheet
+}
+
+::view-transition-group(rh-sheet) {
+    animation-duration: .46s;
+    animation-timing-function: var(--rh-ease)
+}
+
+::view-transition-new(rh-sheet),
+::view-transition-old(rh-sheet) {
+    animation-duration: .26s
+}
+
+.rh-cover-out {
+    animation: rh-cover-out .62s var(--hg-ease-cross) both
+}
+
+@keyframes rh-cover-out {
+    to {
+        opacity: 0
+    }
+}
+
+.rh-rename-line {
+    transform-origin: left center;
+    animation: rh-rename-line .46s var(--rh-ease) both
+}
+
+@keyframes rh-rename-line {
+    0% {
+        transform: scaleX(0);
+        opacity: 0
+    }
+    to {
+        transform: scaleX(1);
+        opacity: 1
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .rh-develop,
+    .rh-rename-line {
+        animation: none
+    }
+    .rh-cover-out {
+        display: none
+    }
+    ::view-transition-group(rh-sheet) {
+        animation: none
+    }
+}
+
+.rh-page-stand-in {
+    background: #fff;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgb(var(--hg-fg-ch, 255 255 255)/.07), 0 2px 10px rgb(var(--hg-fg-ch, 255 255 255)/.05), 0 18px 44px -20px rgb(var(--hg-fg-ch, 255 255 255)/.16), 0 24px 70px -24px rgb(var(--hg-shade-ch, 0 0 0)/calc(.8 * var(--hg-shade-k, 1)))
+}
+
+.rh-cue {
+    animation: rh-cue 2.6s cubic-bezier(.45, 0, .55, 1) infinite
+}
+
+@keyframes rh-cue {
+    0% {
+        transform: translateY(-100%)
+    }
+    70%,
+    to {
+        transform: translateY(300%)
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .rh-cue {
+        animation: none;
+        transform: translateY(100%)
+    }
+}
+
+.rh-film {
+    --rh-film-ink: #17161a;
+    --rh-film-paper: #f5f3ef
+}
+
+.rh-film-glass {
+    --hg-glass-bg: rgb(255 255 255/0.16);
+    --hg-glass-wash: linear-gradient(180deg, rgb(255 255 255/0.45), rgb(255 255 255/0.06));
+    --hg-glass-border: rgb(23 22 26/0.1);
+    --hg-glass-edge: rgb(255 255 255/0.95);
+    --hg-glass-shadow: inset 0 1px 0 rgb(255 255 255/0.85), inset 0 -1px 0 rgb(23 22 26/0.05), 0 10px 28px -14px rgb(23 22 26/0.35);
+    --hg-refract: blur(12px) saturate(180%);
+    color: var(--rh-film-ink)
+}
+
+:root[data-glass=lite] .rh-film-glass {
+    --hg-refract: none;
+    --hg-glass-bg: rgb(255 255 255/0.82)
+}
+
+@media (prefers-reduced-transparency:reduce) {
+    .rh-film-glass {
+        background: var(--rh-film-paper)
+    }
+}

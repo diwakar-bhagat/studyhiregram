@@ -1,0 +1,281 @@
+.hg-deck-slot {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    will-change: transform
+}
+
+.hg-deck-slot:focus-visible {
+    outline: none
+}
+
+.hg-card-lift {
+    position: absolute;
+    inset: 0;
+    border-radius: calc(var(--cw) * .075);
+    filter: drop-shadow(0 16px 22px rgb(0 0 0/.55));
+    transition: transform .22s cubic-bezier(.2, .8, .2, 1), filter .22s cubic-bezier(.2, .8, .2, 1)
+}
+
+[data-lifted] .hg-card-lift {
+    transform: translateY(calc(var(--cw) * -.15)) scale(1.045);
+    filter: drop-shadow(0 30px 32px rgb(0 0 0/.7))
+}
+
+.hg-deck-slot[aria-expanded=true] .hg-card-lift {
+    filter: none;
+    transition: transform .22s cubic-bezier(.2, .8, .2, 1)
+}
+
+.hg-deck-slot:focus-visible .hg-card-lift {
+    outline: 2px solid var(--hg-ink);
+    outline-offset: 4px
+}
+
+.hg-card {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: calc(var(--cw) * .075);
+    padding: calc(var(--cw) * .09);
+    color: var(--hg-ink);
+    text-align: left;
+    background: radial-gradient(130% 70% at calc(8% + var(--along, .3) * 84%) -12%, color-mix(in oklab, var(--hg-signal) 22%, transparent), transparent 62%), linear-gradient(160deg, #1e1e23 0, #0b0b0d 55%, #050506 100%);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255/.07), inset 0 1px 0 rgb(255 255 255/.24)
+}
+
+.hg-card:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(110% 60% at calc(8% + var(--along, .3) * 84%) -10%, color-mix(in oklab, var(--hg-signal) 30%, transparent), transparent 64%);
+    opacity: 0;
+    transition: opacity .22s cubic-bezier(.2, .8, .2, 1)
+}
+
+[data-lifted] .hg-card:before {
+    opacity: 1
+}
+
+.hg-card:after {
+    content: "";
+    position: absolute;
+    inset: -20% -60%;
+    z-index: 3;
+    background: linear-gradient(105deg, transparent 42%, rgb(255 255 255/.14) 50%, transparent 58%);
+    opacity: 0;
+    pointer-events: none
+}
+
+[data-lifted] .hg-card:after {
+    animation: hg-card-sheen 1.6s var(--hg-ease-cross) both
+}
+
+@keyframes hg-card-sheen {
+    0% {
+        opacity: 1;
+        transform: translateX(-62%)
+    }
+    to {
+        opacity: 1;
+        transform: translateX(62%)
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    [data-lifted] .hg-card:after {
+        animation: none
+    }
+}
+
+.hg-card-glyph {
+    position: absolute;
+    right: -16%;
+    bottom: -4%;
+    width: 82%;
+    height: auto;
+    color: rgb(255 255 255/.075);
+    filter: drop-shadow(0 1px 0 rgb(255 255 255/.07)) drop-shadow(0 -1px 0 rgb(0 0 0/.7));
+    pointer-events: none
+}
+
+.hg-card-name {
+    position: relative;
+    max-width: 70%;
+    font-family: var(--font-serif);
+    font-size: calc(var(--cw) * .108);
+    line-height: 1.02;
+    letter-spacing: -.015em
+}
+
+.hg-card-covers {
+    position: relative;
+    margin-top: calc(var(--cw) * .04);
+    font-size: calc(var(--cw) * .058);
+    line-height: 1.4;
+    text-wrap: pretty;
+    color: var(--hg-dim)
+}
+
+.hg-card-len {
+    position: relative;
+    margin-top: auto;
+    font-size: calc(var(--cw) * .05);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    color: var(--hg-faint)
+}
+
+.hg-card-open {
+    border-radius: calc(var(--cw) * .06);
+    padding: calc(var(--cw) * .08);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255/.07), inset 0 1px 0 rgb(255 255 255/.24), 0 30px 60px -12px rgb(0 0 0/.75)
+}
+
+.hg-card-open:after {
+    display: none
+}
+
+.hg-card-open .hg-card-glyph {
+    top: -8%;
+    right: -10%;
+    bottom: auto;
+    width: 46%
+}
+
+.hg-card-close {
+    position: absolute;
+    top: calc(var(--cw) * .05);
+    right: calc(var(--cw) * .05);
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 9999px;
+    color: var(--hg-dim);
+    transition: color .2s var(--hg-ease)
+}
+
+.hg-card-close:hover {
+    color: var(--hg-ink)
+}
+
+.hg-card-close:focus-visible {
+    outline: 2px solid var(--hg-ink);
+    outline-offset: 2px
+}
+
+.hg-card-open>* {
+    position: relative
+}
+
+.hg-card-open>.hg-card-close,
+.hg-card-open>.hg-card-glyph {
+    position: absolute
+}
+
+.hg-open-meta {
+    font-size: var(--text-caption);
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+    color: var(--hg-faint)
+}
+
+.hg-open-name {
+    margin-top: calc(var(--cw) * .012);
+    padding-right: 40px;
+    font-family: var(--font-serif);
+    font-size: clamp(26px, calc(var(--cw) * .095), 40px);
+    font-weight: 400;
+    line-height: 1.04;
+    letter-spacing: -.018em;
+    outline: none
+}
+
+.hg-open-dim {
+    font-size: clamp(12.5px, calc(var(--cw) * .036), 14.5px);
+    line-height: 1.45;
+    text-wrap: pretty;
+    color: var(--hg-dim)
+}
+
+.hg-open-faint,
+.hg-open-label {
+    font-size: var(--text-caption);
+    color: var(--hg-faint)
+}
+
+.hg-open-label {
+    margin-top: calc(var(--cw) * .05)
+}
+
+.hg-open-ask {
+    display: block;
+    margin-top: 6px;
+    font-family: var(--font-serif);
+    font-size: clamp(15px, calc(var(--cw) * .046), 19px);
+    font-style: italic;
+    line-height: 1.35;
+    text-wrap: pretty
+}
+
+.hg-open-ask:before {
+    content: "“"
+}
+
+.hg-open-ask:after {
+    content: "”"
+}
+
+.hg-open-foot {
+    margin-top: auto;
+    padding-top: calc(var(--cw) * .05)
+}
+
+.hg-open-way {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin-top: 14px
+}
+
+.hg-open-foot>.hg-open-way:first-child {
+    margin-top: 0
+}
+
+.hg-open-does {
+    display: grid;
+    gap: 6px;
+    margin-top: calc(var(--cw) * .04);
+    font-size: clamp(12.5px, calc(var(--cw) * .036), 14.5px);
+    line-height: 1.45;
+    text-wrap: pretty;
+    color: var(--hg-dim)
+}
+
+.hg-deck-sheet .hg-card-open {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    padding-bottom: max(calc(var(--cw) * .08), calc(env(safe-area-inset-bottom) + 16px))
+}
+
+.hg-deck-open .hg-card-close {
+    top: 12px;
+    right: 12px;
+    width: 44px;
+    height: 44px;
+    color: var(--hg-ink);
+    background: #1c1c21;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255/.1)
+}

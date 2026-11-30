@@ -1,0 +1,14 @@
+@font-face {
+    font-family: geistMono;
+    src: url(/_next/static/media/723e11e5093b8e80.woff2) format("woff2");
+    font-display: swap;
+    font-weight: 100 900
+}
+
+.__className_58b67e {
+    font-family: geistMono, ui-monospace, SFMono-Regular, Roboto Mono, Menlo, Monaco, Liberation Mono, DejaVu Sans Mono, Courier New, monospace
+}
+
+.__variable_58b67e {
+    --font-geist-mono: "geistMono", ui-monospace, SFMono-Regular, Roboto Mono, Menlo, Monaco, Liberation Mono, DejaVu Sans Mono, Courier New, monospace
+}

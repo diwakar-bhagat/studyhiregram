@@ -1,0 +1,177 @@
+/* =========================================================================
+   Hireox reconstruction — layout helpers.
+   These rules reproduce the *behaviour* of the original client-side runtime
+   (scroll story, hanging cards, deck fan) as plain responsive flow layout.
+   Visual styling itself comes from the original Next/Tailwind bundles.
+   ========================================================================= */
+
+:root { --hg-column: 1180px }
+html { scroll-behavior: smooth }
+body {
+  background: var(--hg-ground);
+  color: var(--hg-ink);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+/* ---- header ------------------------------------------------------------ */
+.site-header { background: transparent; transition: background-color .35s var(--hg-ease), backdrop-filter .35s var(--hg-ease) }
+.site-header[data-scrolled] {
+  background: color-mix(in oklab, var(--hg-ground) 82%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+}
+.hg-nav-link { position: relative }
+.hg-icon-btn { cursor: pointer }
+.hg-mnav { position: absolute; left: 0; right: 0; top: 100% }
+.hg-mnav[hidden] { display: none }
+.hg-mnav-link { border-bottom: 1px solid var(--hg-line); text-decoration: none }
+.hg-mnav-link:last-child { border-bottom: 0 }
+
+/* ---- hero -------------------------------------------------------------- */
+.hg-hero {
+  min-height: 100svh;
+  padding-top: clamp(96px, 14vh, 168px);
+  padding-bottom: clamp(64px, 10vh, 120px);
+}
+.hg-hero h1 { margin: 0 }
+
+/* ---- bands ------------------------------------------------------------- */
+.hg-band { border-top: 1px solid var(--hg-line) }
+#home-hero { border-top: 0 }
+.hg-section-title { font-size: clamp(32px, 4.6vw, 62px) }
+
+/* ---- deck (the six rounds) --------------------------------------------- */
+.hg-deck {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 22px;
+  --cw: clamp(146px, 38vw, 238px);
+}
+.hg-deck-slot {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  width: var(--cw);
+  height: calc(var(--cw) * 1.4286);
+  text-decoration: none;
+  outline: none;
+}
+.hg-deck-slot .hg-card-lift { position: absolute; inset: 0 }
+.hg-deck-slot:hover .hg-card-lift,
+.hg-deck-slot:focus-visible .hg-card-lift {
+  transform: translateY(calc(var(--cw) * -.15)) scale(1.045);
+  filter: drop-shadow(0 30px 32px rgb(0 0 0 / .7));
+}
+.hg-deck-slot:hover .hg-card:before,
+.hg-deck-slot:focus-visible .hg-card:before { opacity: 1 }
+.hg-deck-slot:hover .hg-card:after,
+.hg-deck-slot:focus-visible .hg-card:after { animation: hg-card-sheen 1.6s var(--hg-ease-cross) both }
+
+/* ---- voices (flip cards) ----------------------------------------------- */
+.hg-voices-grid {
+  display: grid;
+  gap: 26px;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+}
+.hg-voice-card { position: relative; aspect-ratio: 3 / 4; perspective: 1200px }
+.hg-voice-flip {
+  transition: transform .62s var(--hg-ease);
+  transform-style: preserve-3d;
+}
+.hg-voice-card:hover .hg-voice-flip,
+.hg-voice-card:focus-within .hg-voice-flip { transform: rotateY(180deg) }
+.hg-voice-face {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.hg-voice-back { transform: rotateY(180deg) }
+.hg-voice-card img { max-width: 100% }
+.hg-voice-card a { text-decoration: none }
+
+/* ---- sample report panel ----------------------------------------------- */
+.hg-report-panel {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: clamp(320px, 50vh, 520px);
+  padding: 44px 32px;
+  border: 1px solid var(--hg-line);
+  border-radius: 20px;
+  text-align: center;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 50% -10%, color-mix(in oklab, var(--hg-signal) 12%, transparent), transparent 62%),
+    linear-gradient(180deg, var(--hg-card), var(--hg-ground));
+}
+.hg-report-ring { position: absolute; width: clamp(220px, 34vh, 380px); height: auto; opacity: .5 }
+.hg-report-copy { position: relative; max-width: 52ch }
+.hg-report-eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--hg-faint) }
+.hg-report-text { margin-top: 14px; color: var(--hg-dim); line-height: 1.6 }
+
+/* ---- sub-page shell ---------------------------------------------------- */
+.hg-app { min-height: 100svh; display: flex; flex-direction: column }
+.hg-app > .hg-page-body { flex: 1 }
+.hg-page-hero {
+  margin: 0 auto;
+  max-width: var(--hg-column);
+  padding: clamp(140px, 20vh, 220px) 1.5rem 0;
+}
+.hg-page-hero .text-eyebrow { color: var(--hg-faint) }
+.hg-page-hero h1 {
+  margin: 1.5rem 0 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(38px, 6vw, 76px);
+  line-height: 1.05;
+  letter-spacing: -0.028em;
+  color: var(--hg-ink);
+}
+.hg-page-hero .lead {
+  margin: 1.5rem 0 0;
+  max-width: 62ch;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--hg-dim);
+}
+.hg-page-body {
+  margin: 0 auto;
+  max-width: var(--hg-column);
+  padding: clamp(48px, 8vh, 96px) 1.5rem clamp(96px, 14vh, 150px);
+}
+.hg-panel-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) }
+.hg-panel { border: 1px solid var(--hg-line); border-radius: 16px; background: var(--hg-card); padding: 28px }
+.hg-panel-title { font-family: var(--font-serif); font-size: 22px; font-weight: 400; color: var(--hg-ink) }
+.hg-panel-text { margin-top: 10px; font-size: 15px; line-height: 1.6; color: var(--hg-dim) }
+.hg-cta-row { display: flex; flex-wrap: wrap; gap: 12px }
+.hg-notice { max-width: 640px; border: 1px solid var(--hg-line-strong); border-radius: 16px; background: var(--hg-card); padding: 24px; color: var(--hg-dim) }
+
+/* ---- buttons / forms --------------------------------------------------- */
+.hg-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: 48px; padding: 0 22px; border: 1px solid transparent; border-radius: 9999px;
+  font: inherit; font-size: 15px; font-weight: 500; line-height: 1;
+  text-decoration: none; cursor: pointer;
+  transition: background-color .16s var(--hg-ease), border-color .16s var(--hg-ease), transform .16s var(--hg-ease);
+}
+.hg-btn:active { transform: scale(.98) }
+.hg-btn-primary { background: var(--hg-paper); color: var(--hg-paper-ink) }
+.hg-btn-primary:hover { background: #fff }
+.hg-btn-ghost { background: var(--hg-glass-flat-bg); border-color: var(--hg-line-strong); color: var(--hg-ink) }
+.hg-btn-ghost:hover { border-color: var(--hg-dim) }
+.hg-btn-arrow { transition: transform .4s var(--hg-ease) }
+.hg-btn:hover .hg-btn-arrow { transform: translateX(3px) }
+.hg-form { display: grid; gap: 18px; max-width: 520px }
+.hg-field { display: grid; gap: 8px }
+.hg-field > span { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--hg-faint) }
+.hg-field input, .hg-field textarea {
+  width: 100%; padding: 14px 16px; border: 1px solid var(--hg-line-strong); border-radius: 12px;
+  background: var(--hg-card); color: var(--hg-ink); font: inherit; font-size: 15px;
+}
+.hg-field input:focus, .hg-field textarea:focus { outline: 2px solid var(--hg-signal); outline-offset: 2px }
+.hg-form-note { margin: 0; font-size: 14px; color: var(--hg-dim) }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  .hg-voice-flip { transition: none }
+}
